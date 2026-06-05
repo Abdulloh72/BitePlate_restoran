@@ -13,6 +13,11 @@ const kitchen = new KitchenQueue();
 const tables = [new Table(1), new Table(2), new Table(3)];
 let activeOrders = [];
 
+// API: Get all tables
+router.get('/tables', (req, res) => {
+    res.json({ tables: tables.map(t => ({ id: t.tableNumber, status: t.status })) });
+});
+
 // API: Seat a customer at a table
 router.post('/tables/:id/seat', (req, res) => {
     const tableId = parseInt(req.params.id);
@@ -352,8 +357,11 @@ router.get('/orders/:orderId/bill', (req, res) => {
     const total = order.total(strategy);
     
     // Log it when billed
+    const itemsSummary = order.items.map(i => i.name).join(', ');
+    const displayId = `Stol ${order.table.tableNumber} - ${itemsSummary}`.slice(0, 250);
+    
     order.status = "Completed";
-    historyLog.addOrderToDB(order.orderId, order.table.tableNumber, total, strategyType);
+    historyLog.addOrderToDB(displayId, order.table.tableNumber, total, strategyType);
     
     // 10-Xavfsizlik: Stolni tozalash va faol ro'yxatdan olib tashlash
     order.table.clearTable();

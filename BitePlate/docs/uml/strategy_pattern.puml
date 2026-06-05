@@ -1,0 +1,31 @@
+@startuml
+title Strategy Pattern - Pricing (from src/patterns/Strategy.js)
+hide empty members
+
+interface PricingStrategy {
+  + calculateTotal(order): number
+}
+
+class StandardPricing
+class HappyHourPricing
+class LoyaltyCardPricing
+
+PricingStrategy <|.. StandardPricing
+PricingStrategy <|.. HappyHourPricing
+PricingStrategy <|.. LoyaltyCardPricing
+
+class Order {
+  - pricingStrategy: PricingStrategy
+  - items: List<MenuItem>
+  + setPricingStrategy(p: PricingStrategy): void
+  + calculate(): number
+}
+
+Order ..> PricingStrategy : uses
+
+note right of LoyaltyCardPricing
+  - finds a Beverage and makes it free
+  - applies additional 10% discount
+end note
+
+@enduml

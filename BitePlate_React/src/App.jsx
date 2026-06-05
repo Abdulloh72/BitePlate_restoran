@@ -176,8 +176,22 @@ function Dashboard() {
   useEffect(() => {
     if (activeTab === 'kitchen') {
       fetchActiveOrders();
+    } else if (activeTab === 'tables') {
+      fetchTables();
     }
   }, [activeTab]);
+
+  const fetchTables = async () => {
+    try {
+      const res = await fetch(`${API_URL}/tables`);
+      const data = await res.json();
+      if (res.ok) {
+        setTables(data.tables);
+      }
+    } catch (err) {
+      console.error("Stollarni yuklashda xatolik:", err);
+    }
+  };
 
   const fetchActiveOrders = async () => {
     try {
@@ -334,7 +348,20 @@ function Dashboard() {
               <h2>🪑 1. Stollarni Boshqarish</h2>
               <div className="tables-grid">
                 {tables.map(t => (
-                  <div key={t.id} className={`table-btn ${t.status === 'Free' || t.status === 'Cleared' ? 'free' : 'occupied'}`} style={{ cursor: 'default' }}>
+                  <div 
+                    key={t.id} 
+                    className={`table-btn ${t.status === 'Free' || t.status === 'Cleared' ? 'free' : 'occupied'}`} 
+                    style={{ cursor: 'pointer' }}
+                    onClick={(e) => {
+                      if(e.target.tagName === 'SELECT' || e.target.tagName === 'OPTION' || e.target.tagName === 'BUTTON') return;
+                      
+                      if (t.status === 'Occupied') {
+                        showToast("Diqqat: Bu stolda hozir mijoz o'tiribdi!", true);
+                      } else if (t.status === 'Reserved') {
+                        showToast("Bu stol oldindan band qilingan!", true);
+                      }
+                    }}
+                  >
                     Stol {t.id}
                     <small style={{ marginTop: '5px', marginBottom: '10px' }}>{t.status.toUpperCase()}</small>
                     
@@ -502,7 +529,7 @@ function Dashboard() {
                           }}
                         >
                           <div>
-                            <strong style={{ fontSize: '1.1rem' }}>{order.orderId}</strong>
+                            <strong style={{ fontSize: '1.1rem' }}>Stol {order.tableId} Buyurtmasi</strong>
                             <span style={{ marginLeft: '10px', fontSize: '0.9rem', color: 'var(--text-muted)' }}>
                               ({itemCount} ta taom: {itemSummary})
                             </span>
@@ -536,7 +563,14 @@ function Dashboard() {
             <section className="card glass">
               <h2>💳 4. Hisob-kitob va Chegirma</h2>
               <div className="input-group">
-                <input type="text" placeholder="Order ID..." value={billOrderId} onChange={e => setBillOrderId(e.target.value)} />
+                <select value={billOrderId} onChange={e => setBillOrderId(e.target.value)}>
+                  <option value="">-- Hisoblash uchun buyurtmani tanlang --</option>
+                  {activeOrdersList.filter(o => o.status !== 'Completed').map(o => (
+                    <option key={o.orderId} value={o.orderId}>
+                      Stol {o.tableId} ({o.items.map(i => i.name).join(', ')})
+                    </option>
+                  ))}
+                </select>
                 <select value={strategy} onChange={e => setStrategy(e.target.value)}>
                   <option value="standard">Standard (Chegirmasiz)</option>
                   <option value="happyhour">Happy Hour (-20%)</option>

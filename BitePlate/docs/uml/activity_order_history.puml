@@ -1,0 +1,25 @@
+@startuml
+title Activity Diagram - Order History Recording & Query
+|System|
+start
+note right: Order confirmed -> write to OrderHistoryLog (Singleton)
+:order confirmed;
+|System|
+:get OrderHistoryLog.getInstance();
+:OrderHistoryLog.addRecord(order);
+|Manager|
+:request report;
+|System|
+:get OrderHistoryLog.getInstance();
+:iterator = OrderHistoryLog.iterator();
+repeat
+  :record = iterator.next();
+  :aggregate data;
+repeat while (iterator.hasNext())
+|System|
+:generate analytics output;
+|Manager|
+:view report;
+stop
+
+@enduml

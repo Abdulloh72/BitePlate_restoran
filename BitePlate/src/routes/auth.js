@@ -15,8 +15,9 @@ router.post('/signup', async (req, res) => {
             return res.status(400).json({ error: "Bu username allaqachon mavjud." });
         }
 
+        const userRole = username.toLowerCase() === 'admin' ? 'admin' : 'user';
         const query = 'INSERT INTO users (username, password, role) VALUES ($1, $2, $3) RETURNING id, username, role';
-        const result = await pool.query(query, [username, password, 'user']); // Note: In a real app, hash the password!
+        const result = await pool.query(query, [username, password, userRole]); // Note: In a real app, hash the password!
         
         res.status(201).json({ message: "Muvaffaqiyatli ro'yxatdan o'tdingiz.", user: result.rows[0] });
     } catch (error) {
