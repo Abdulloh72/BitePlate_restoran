@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useNavigate, Link } from 'react-router-dom';
 import './index.css';
 
-const API_URL = 'http://127.0.0.1:3000/api';
+const API_URL = 'https://biteplate-restoran.onrender.com/api';
 
 function Toast({ message, isError, show }) {
   return (

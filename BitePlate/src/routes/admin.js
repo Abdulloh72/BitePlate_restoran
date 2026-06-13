@@ -2,8 +2,7 @@ const express = require('express');
 const router = express.Router();
 const pool = require('../config/db');
 const historyLog = require('../patterns/Singleton'); 
-// We would also ideally import activeOrders and tables, but since they are encapsulated in api.js 
-// for this prototype, we'll fetch DB data (users, history log).
+
 
 // API: Get Admin Dashboard Data
 router.get('/dashboard', async (req, res) => {

@@ -34,7 +34,7 @@ router.post('/login', async (req, res) => {
     }
 
     try {
-        const query = 'SELECT * FROM users WHERE username = $1 AND password = $2';
+        const query = 'SELECT * FROM users WHERE LOWER(username) = LOWER($1) AND password = $2';
         const result = await pool.query(query, [username, password]);
 
         if (result.rows.length === 0) {
