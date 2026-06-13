@@ -464,6 +464,13 @@ select option {
     header {
         margin-bottom: 2rem;
     }
+    header div {
+        position: static !important;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 1rem;
+    }
     .kitchen-actions {
         grid-template-columns: 1fr;
     }

@@ -641,7 +641,7 @@ function AdminDashboard() {
         {/* STATS */}
         <section className="card glass">
           <h2>📊 Tizim Statistikasi</h2>
-          <div className="tables-grid" style={{ gridTemplateColumns: 'repeat(3, 1fr)', textAlign: 'center' }}>
+          <div className="tables-grid" style={{ textAlign: 'center' }}>
             <div className="table-btn free" style={{ cursor: 'default' }}>
               <h3>Foydalanuvchilar</h3>
               <p style={{ fontSize: '2rem', color: '#fff', fontWeight: 'bold' }}>{data.stats.totalUsers || 0}</p>
